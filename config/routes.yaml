@@ -1,11 +1,15 @@
-# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+app_home:
+    path: /
+    controller: App\Controller\MainController::index
 
-# This file is the entry point to configure the routes of your app.
-# Methods with the #[Route] attribute are automatically imported.
-# See also https://symfony.com/doc/current/routing.html
+app_catalogue:
+    path: /catalogue
+    controller: App\Controller\MainController::catalogue
 
-# To list all registered routes, run the following command:
-#   bin/console debug:router
-
+app_expertise:
+    path: /expertise/{slug}
+    controller: App\Controller\MainController::expertise
+    
 controllers:
-    resource: routing.controllers
+    resource: ../src/Controller/
+    type: attribute

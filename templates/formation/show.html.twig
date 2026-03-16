@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ formation.nom }} - Détails de la formation{% endblock %}
+
+{% block body %}
+<section class="min-h-screen bg-[#0f111a] pt-32 pb-20 px-6 relative overflow-hidden">
+    {# Fond décoratif #}
+    <div class="absolute top-0 right-0 w-[50vw] h-[50vw] bg-th-blue/10 blur-[150px] rounded-full"></div>
+
+    <div class="container mx-auto relative z-10">
+        {# Fil d'ariane #}
+        <a href="{{ path('app_home') }}#programmes" class="inline-flex items-center gap-2 text-th-blue font-bold uppercase text-[10px] tracking-widest mb-10 hover:translate-x-[-5px] transition-transform">
+            <i class="fas fa-arrow-left"></i> Retour au catalogue
+        </a>
+
+        <div class="grid lg:grid-cols-12 gap-16">
+            {# --- GAUCHE : INFOS PRINCIPALES --- #}
+            <div class="lg:col-span-7 space-y-12">
+                <div>
+                    <span class="bg-th-orange/20 text-th-orange px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-th-orange/20">Formation Certifiante</span>
+                    <h1 class="text-5xl lg:text-7xl font-[1000] text-white uppercase italic mt-6 leading-none">
+                        {{ formation.nom }}
+                    </h1>
+                    <div class="w-24 h-2 bg-th-blue mt-8"></div>
+                </div>
+
+                <div class="prose prose-invert max-w-none">
+                    <h3 class="text-th-blue uppercase text-sm font-black tracking-widest">Description du programme</h3>
+                    <p class="text-slate-300 text-xl leading-relaxed">
+                        {{ formation.description }}
+                    </p>
+                </div>
+
+                {# Points forts du programme #}
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white/5 p-6 rounded-3xl border border-white/10">
+                        <i class="fas fa-bullseye text-th-orange text-2xl mb-4"></i>
+                        <h4 class="text-white font-bold mb-2">Objectifs</h4>
+                        <p class="text-slate-400 text-sm">Maîtriser les fondamentaux et les exigences de la norme {{ formation.nom }}.</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-3xl border border-white/10">
+                        <i class="fas fa-user-graduate text-th-blue text-2xl mb-4"></i>
+                        <h4 class="text-white font-bold mb-2">Public visé</h4>
+                        <p class="text-slate-400 text-sm">Responsables Qualité, Dirigeants, et Cadres opérationnels.</p>
+                    </div>
+                </div>
+            </div>
+
+            {# --- DROITE : ACTIONS & SYLLABUS --- #}
+            <div class="lg:col-span-5">
+                <div class="sticky top-32 bg-white rounded-[3rem] p-10 shadow-2xl">
+                    <h3 class="text-th-navy text-2xl font-black uppercase italic mb-6">Documentation</h3>
+                    
+                    <p class="text-slate-500 text-sm mb-8 leading-relaxed">
+                        Téléchargez le syllabus complet pour découvrir le programme détaillé, les modalités d'examen et les tarifs.
+                    </p>
+
+                    <div class="space-y-4">
+                        {# BOUTON SYLLABUS #}
+                        <a href="{{ asset('uploads/catalogues/Syllabus_TH_' ~ formation.nom|lower ~ '.docx') }}" download class="w-full py-6 bg-th-blue text-white rounded-2xl font-black uppercase text-xs tracking-widest flex items-center justify-center gap-3 hover:scale-[1.02] transition-all shadow-xl shadow-th-blue/20">
+                            <i class="fas fa-file-word text-xl"></i> Télécharger le Syllabus (.docx)
+                        </a>
+
+                        {# BOUTON DEVIS #}
+                        <button onclick="toggleModal('modalDevis')" class="w-full py-6 bg-th-navy text-white rounded-2xl font-black uppercase text-xs tracking-widest flex items-center justify-center gap-3 hover:bg-th-orange transition-all">
+                            <i class="fas fa-envelope"></i> Demander un devis personnalisé
+                        </button>
+                    </div>
+
+                    <div class="mt-8 pt-8 border-t border-slate-100 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-th-orange/10 rounded-full flex items-center justify-center text-th-orange">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Besoin d'aide ?</p>
+                            <p class="text-th-navy font-bold">+261 34 XX XXX XX</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

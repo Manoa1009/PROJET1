@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une formation - Tout Help{% endblock %}
+
+{% block body %}
+<section class="min-h-screen bg-slate-50 pt-32 pb-20 px-6 relative overflow-hidden">
+    {# Décoration de fond subtile #}
+    <div class="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
+        <div class="absolute top-[-10%] right-[-10%] w-96 h-96 bg-th-blue/5 rounded-full blur-[100px]"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-96 h-96 bg-th-orange/5 rounded-full blur-[100px]"></div>
+    </div>
+
+    <div class="container mx-auto max-w-2xl relative z-10">
+        {# Retour #}
+        <a href="{{ path('app_formation_index') }}" class="inline-flex items-center gap-2 text-th-navy font-bold uppercase text-[10px] tracking-widest mb-8 hover:text-th-blue transition-colors">
+            <i class="fas fa-chevron-left"></i> Retour à la liste
+        </a>
+
+        <div class="bg-white rounded-[3rem] shadow-2xl shadow-th-navy/5 p-8 lg:p-12 border border-white">
+            <div class="mb-10 text-center">
+                <div class="w-16 h-16 bg-th-blue/10 text-th-blue rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6">
+                    <i class="fas fa-plus-circle"></i>
+                </div>
+                <h1 class="text-3xl font-black text-th-navy uppercase italic italic tracking-tight">
+                    Nouvelle <span class="text-th-blue">Formation</span>
+                </h1>
+                <p class="text-slate-400 text-sm mt-2">Remplissez les informations pour le catalogue client.</p>
+            </div>
+
+            {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
+                
+                {# Champ NOM #}
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black uppercase tracking-[0.2em] text-th-navy/50 ml-4">Nom de la formation (ex: ISO 14001)</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none text-th-blue">
+                            <i class="fas fa-tag"></i>
+                        </div>
+                        {{ form_widget(form.nom, {
+                            'attr': {
+                                'class': 'w-full bg-slate-50 border-none focus:ring-2 focus:ring-th-blue/20 rounded-2xl py-5 pl-14 pr-6 text-th-navy font-bold placeholder:text-slate-300 transition-all',
+                                'placeholder': 'Entrez le titre officiel...'
+                            }
+                        }) }}
+                    </div>
+                </div>
+
+                {# Champ DESCRIPTION #}
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black uppercase tracking-[0.2em] text-th-navy/50 ml-4">Description détaillée</label>
+                    <div class="relative">
+                        <div class="absolute top-5 left-0 pl-6 flex items-start pointer-events-none text-th-blue">
+                            <i class="fas fa-align-left"></i>
+                        </div>
+                        {{ form_widget(form.description, {
+                            'attr': {
+                                'class': 'w-full bg-slate-50 border-none focus:ring-2 focus:ring-th-blue/20 rounded-3xl py-5 pl-14 pr-6 text-th-navy font-medium placeholder:text-slate-300 transition-all min-h-[150px]',
+                                'placeholder': 'Décrivez les objectifs, le contenu et les avantages...'
+                            }
+                        }) }}
+                    </div>
+                </div>
+
+                {# Bouton de validation #}
+                <div class="pt-6">
+                    <button type="submit" class="w-full bg-th-navy text-white py-6 rounded-2xl font-black uppercase text-xs tracking-[0.3em] shadow-xl shadow-th-navy/20 hover:bg-th-blue hover:scale-[1.02] transition-all flex items-center justify-center gap-3">
+                        <i class="fas fa-save"></i> Enregistrer la formation
+                    </button>
+                </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+</section>
+{% endblock %}

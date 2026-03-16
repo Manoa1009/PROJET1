@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}Tout Help | Ingénierie de Formation & Conseil RH{% endblock %}</title>
+        
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: { sans: ['Inter', 'sans-serif'] },
+                        colors: {
+                            'th-navy': '#0a2540',
+                            'th-orange': '#FF8A00',
+                            'th-pink': '#E52E71',
+                            'th-blue': '#007CF0',
+                            'th-green': '#2DCE89'
+                        },
+                        animation: {
+                            'bounce-slow': 'bounce-slow 3s infinite ease-in-out',
+                        },
+                        keyframes: {
+                            'bounce-slow': {
+                                '0%, 100%': { transform: 'translateY(0)' },
+                                '50%': { transform: 'translateY(-12px)' },
+                            }
+                        }
+                    }
+                }
+            }
+        </script>
+        <style>
+            ::-webkit-scrollbar { width: 8px; }
+            ::-webkit-scrollbar-track { background: #f1f1f1; }
+            ::-webkit-scrollbar-thumb { background: #0a2540; border-radius: 10px; }
+
+            .nav-link { position: relative; transition: all 0.3s ease; font-size: 15px }
+            .nav-link::after {
+                content: ''; position: absolute; bottom: -2px; left: 0;
+                width: 0; height: 3px; background: #FF8A00; 
+                transition: width 0.3s; border-radius: 10px;
+            }
+            .nav-link:hover::after { width: 100%; }
+            .nav-active::after { width: 100%; }
+            .nav-active { color: #FF8A00 !important; }
+            
+            .glass-header { 
+                background: rgba(255, 255, 255, 0.95); 
+                backdrop-filter: blur(12px); 
+                border-bottom: 4px solid #0a2540;
+            }
+
+            .chat-bubble { filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1)); }
+            #chatMessages::-webkit-scrollbar { width: 4px; }
+            #chatMessages::-webkit-scrollbar-thumb { background: #cbd5e1; }
+        </style>
+        {% block stylesheets %}{% endblock %}
+    </head>
+    <body class="min-h-screen flex flex-col bg-[#fafafa] font-sans antialiased text-slate-900 overflow-x-hidden">
+        
+        {# Détection de la page d'expertise #}
+        {% set is_expertise = app.request.attributes.get('_route') == 'app_expertise' %}
+
+        <header class="sticky top-0 z-[100] w-full shadow-md" id="header">
+            {# TOP BAR #}
+            <div class="bg-th-navy text-white py-2 px-6 lg:px-20 flex justify-between items-center text-[10px] font-black tracking-[0.15em] uppercase border-b border-white/5">
+                <div class="flex items-center space-x-6">
+                    <a href="tel:+261344839743" class="hover:text-th-orange transition flex items-center">
+                        <i class="fas fa-phone-alt mr-2 text-th-orange"></i> +261 34 48 397 43
+                    </a>
+                    <span class="hidden md:flex items-center border-l border-white/20 pl-6">
+                        <i class="fas fa-certificate mr-2 text-th-orange"></i> Cabinet Habilité FMFP
+                    </span>
+                </div>
+                <div class="hidden sm:block opacity-60 italic font-medium tracking-normal normal-case">
+                    L'excellence pédagogique au service de vos équipes
+                </div>
+            </div>
+
+            {# NAVIGATION #}
+            <nav class="glass-header py-3 px-6 lg:px-20 flex justify-between items-center">
+                <a href="{{ path('app_home') }}" class="group flex items-center shrink-0">
+                    <img src="{{ asset('images/logo.jpg') }}" alt="Tout Help Logo" class="h-12 lg:h-16 w-auto transition-transform group-hover:scale-105 rounded-lg">
+                </a>
+                
+                {# MENU CONDITIONNEL #}
+                <div class="hidden lg:flex items-center space-x-10">
+                    {% if is_expertise %}
+                        {# Affichage spécifique pour les pages d'expertise #}
+                        <a href="{{ path('app_home') }}" class="bg-th-pink text-white px-8 py-3 rounded-2xl font-black text-[11px] uppercase tracking-widest hover:bg-th-navy transition-all shadow-lg flex items-center gap-2">
+                            <i class="fas fa-home"></i> Retour à l'accueil
+                        </a>
+                    {% else %}
+                        {# Menu standard de la page d'accueil #}
+                        <div class="flex space-x-10 font-black text-th-navy tracking-widest text-[11px] uppercase">
+                            <a href="#home" class="nav-link">Accueil</a>
+                            <a href="#expertise" class="nav-link">Expertise</a>
+                            <a href="{{ path('app_catalogue') }}" class="nav-link">Catalogue</a>
+                            <a href="#blog" class="nav-link">Blog</a>
+                            <a href="#contact" class="nav-link">Contact</a>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="flex items-center space-x-6">
+                    {# Bouton Message (toujours présent) #}
+                    <a href="{{ is_expertise ? path('app_home') ~ '#contact' : '#contact' }}" class="group relative">
+                        <img src="{{ asset('images/message.png') }}" alt="Contact" class="h-9 w-auto transition-transform group-hover:scale-110 group-hover:rotate-12">
+                        <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                        </span>
+                    </a>
+                    
+                    {% if not is_expertise %}
+                    <a href="/register" class="bg-th-navy text-white px-8 py-3.5 rounded-2xl font-black text-[11px] uppercase tracking-[0.1em] hover:bg-th-orange transition-all active:scale-95 shadow-lg shadow-th-navy/10">
+                        S'inscrire
+                    </a>
+                    {% endif %}
+                </div>
+            </nav>
+        </header>
+
+        <main class="flex-grow flex flex-col w-full">
+            {% block body %}{% endblock %}
+        </main>
+
+        {# --- CHATBOT --- #}
+        <div id="chatbotWindow" class="hidden fixed bottom-36 right-8 z-[10000] w-[350px] bg-white rounded-[2.5rem] shadow-2xl border border-slate-100 overflow-hidden flex flex-col transition-all duration-300 translate-y-4 opacity-0">
+            <div class="bg-th-navy p-6 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <img src="{{ asset('images/robot.png') }}" class="w-10 h-10 bg-white rounded-full p-1 border border-th-orange">
+                    <div>
+                        <h4 class="text-white font-bold text-xs uppercase tracking-tight">Assistant Tout Help</h4>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                            <span class="text-[10px] text-white/50 italic">En ligne</span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-white/30 hover:text-white"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="chatMessages" class="h-80 overflow-y-auto p-6 space-y-4 bg-slate-50">
+                <div class="flex gap-2.5">
+                    <div class="w-8 h-8 bg-th-orange rounded-full flex items-center justify-center text-white text-[10px] shadow-sm flex-shrink-0">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 max-w-[85%]">
+                        <p class="text-[13px] text-th-navy leading-relaxed">Bonjour ! 👋 Comment puis-je vous aider ?</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 bg-white border-t border-slate-100">
+                <form id="chatForm" class="relative">
+                    <input type="text" id="chatInput" placeholder="Posez votre question..." class="w-full bg-slate-100 border-none rounded-xl py-3.5 pl-5 pr-12 text-sm focus:ring-2 focus:ring-th-orange outline-none transition-all">
+                    <button type="submit" class="absolute right-2 top-1.5 w-9 h-9 bg-th-navy text-white rounded-lg flex items-center justify-center hover:bg-th-orange transition-all">
+                        <i class="fas fa-paper-plane text-xs"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="fixed bottom-8 right-8 z-[9999] flex flex-col items-end group">
+            <div id="chatBubble" class="chat-bubble mb-4 bg-white px-6 py-4 rounded-2xl shadow-2xl border-2 border-th-navy/5 relative animate-bounce-slow">
+                <p class="text-th-navy font-black text-xs uppercase tracking-wider">Des questions ?</p>
+                <div class="absolute -bottom-2 right-8 w-4 h-4 bg-white border-r-2 border-b-2 border-th-navy/5 rotate-45"></div>
+            </div>
+            <button onclick="toggleChat()" class="relative transition-all duration-300 transform hover:scale-110 active:scale-90">
+                <img src="{{ asset('images/robot.png') }}" alt="Assistant Tout Help" class="w-20 h-20 lg:w-28 lg:h-28 drop-shadow-2xl">
+            </button>
+        </div>
+
+        <footer class="bg-th-navy text-white pt-20 pb-10 px-6 lg:px-20 relative overflow-hidden text-center md:text-left">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 relative z-10">
+                <div class="col-span-1 lg:col-span-2">
+                    <img src="{{ asset('images/logo.jpg') }}" class="h-12 w-auto brightness-0 invert mx-auto md:mx-0 mb-8 rounded-lg">
+                    <p class="text-white/60 text-base italic">"Leader de l'ingénierie de formation à Madagascar."</p>
+                </div>
+                <div>
+                    <h5 class="font-black uppercase text-xs tracking-[0.2em] mb-8 text-th-orange">Expertises</h5>
+                    <ul class="space-y-4 text-sm text-white/50">
+                        <li><a href="{{ path('app_home') }}#expertise" class="hover:text-white transition">Interventions</a></li>
+                        <li><a href="{{ path('app_catalogue') }}" class="hover:text-white transition">Catalogue Formations</a></li>
+                        <li><a href="{{ path('app_home') }}#contact" class="hover:text-white transition">Accompagnement RH</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-black uppercase text-xs tracking-[0.2em] mb-8 text-th-orange">Contact</h5>
+                    <p class="text-sm text-white/50 italic mb-4">Antananarivo, Madagascar</p>
+                    <a href="mailto:th.servicesformations@gmail.com" class="text-sm text-white/50 hover:text-white transition">th.servicesformations@gmail.com</a>
+                </div>
+            </div>
+            <div class="mt-20 pt-8 border-t border-white/5 text-center text-[11px] text-white/30 uppercase tracking-[0.2em]">
+                &copy; 2026 Tout Help Madagascar.
+            </div>
+        </footer>
+
+        <script>
+            const chatWindow = document.getElementById('chatbotWindow');
+            const chatBubble = document.getElementById('chatBubble');
+            function toggleChat() {
+                chatWindow.classList.toggle('hidden');
+                chatBubble.classList.toggle('hidden');
+                if (!chatWindow.classList.contains('hidden')) {
+                    setTimeout(() => { chatWindow.classList.remove('opacity-0', 'translate-y-4'); }, 50);
+                }
+            }
+        </script>
+        {% block javascripts %}{% endblock %}
+    </body>
+</html>

@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Expertise Intra-Entreprise - Tout Help{% endblock %}
+
+{% block body %}
+<div class="min-h-screen bg-slate-50 font-sans">
+    {# Header de la page #}
+    <div class="bg-th-navy py-20 px-6">
+        <div class="container mx-auto text-center">
+            <h1 class="text-5xl lg:text-7xl font-[1000] text-white uppercase italic tracking-tighter mb-6">
+                Intra <span class="text-th-blue">Entreprise</span>
+            </h1>
+            <p class="text-xl text-slate-300 max-w-2xl mx-auto italic font-light">
+                Des solutions pédagogiques conçues spécifiquement pour la culture et les enjeux de votre organisation.
+            </p>
+        </div>
+    </div>
+
+    {# Contenu #}
+    <div class="container mx-auto px-6 -mt-10">
+        <div class="bg-white rounded-[3rem] shadow-xl p-10 lg:p-20 border border-slate-100">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8">
+                    <div class="inline-block px-4 py-1.5 bg-th-blue/10 rounded-full">
+                        <span class="text-th-blue font-black uppercase tracking-widest text-xs">Exclusivité & Confidentialité</span>
+                    </div>
+                    <h2 class="text-4xl font-black text-th-navy leading-tight uppercase italic">
+                        Une formation qui <br><span class="text-th-orange">vous ressemble</span>
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed text-lg">
+                        L'offre Intra-entreprise permet de former vos collaborateurs sur vos propres problématiques. Nous adaptons nos programmes à votre contexte métier pour un impact immédiat sur la productivité de vos équipes.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 text-th-navy font-bold">
+                            <i class="fas fa-check-circle text-th-blue"></i> Calendrier flexible selon vos besoins
+                        </li>
+                        <li class="flex items-center gap-3 text-th-navy font-bold">
+                            <i class="fas fa-check-circle text-th-blue"></i> Cas pratiques basés sur vos documents internes
+                        </li>
+                        <li class="flex items-center gap-3 text-th-navy font-bold">
+                            <i class="fas fa-check-circle text-th-blue"></i> Cohésion d'équipe renforcée
+                        </li>
+                    </ul>
+                    <a href="{{ path('app_home') }}#contact" class="inline-block bg-th-navy text-white px-8 py-4 rounded-xl font-bold uppercase text-sm hover:bg-th-blue transition-colors">
+                        Demander un devis sur-mesure
+                    </a>
+                </div>
+                <div class="rounded-[2rem] overflow-hidden shadow-2xl rotate-2">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800" alt="Formation Intra">
+                </div>
+            </div>
+        </div>
+
+        <div class="py-12 text-center">
+            <a href="{{ path('app_home') }}" class="text-th-navy font-black uppercase text-xs tracking-[0.2em] hover:text-th-orange transition-colors">
+                <i class="fas fa-arrow-left mr-2"></i> Retour à l'accueil
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
